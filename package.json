@@ -1,0 +1,11 @@
+{
+  "name": "react-node-sqlite-auth",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": ["client", "server"],
+  "scripts": {
+    "postinstall": "npm --workspace server install && npm --workspace client install",
+    "dev": "npm -w server run dev & npm -w client run dev",
+    "start": "npm -w server start"
+  }
+}
