@@ -7,6 +7,9 @@ import Login from './pages/Login'
 import Dashboard from './pages/Dashboard'
 import { getMe, logout } from './api'
 
+import './App.css'
+
+
 export default function App() {
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(true)

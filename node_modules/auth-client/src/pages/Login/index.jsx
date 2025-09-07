@@ -1,35 +1,46 @@
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { login } from '../api'
+import api from '../../api'
 
-export default function Login() {
-  const n = useNavigate()
+export default function Login({ setUser }) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
+  const navigate = useNavigate()
 
-  async function onSubmit(e) {
+  const onSubmit = async (e) => {
     e.preventDefault()
     setError('')
     try {
-      await login(email, password)
-      n('/dashboard')
+      const res = await api.post('/auth/login', { email, password })
+      setUser(res.data.user)
+      navigate('/dashboard')
     } catch (err) {
-      setError(err.message)
+      setError(err.response?.data?.message || 'Login failed')
     }
   }
 
   return (
-    <div style={{ maxWidth: 360, margin: '48px auto' }}>
+    <div className="container">
       <h2>Login</h2>
       <form onSubmit={onSubmit}>
-        <label>Email</label>
-        <input value={email} onChange={e => setEmail(e.target.value)} type="email" required style={{ width: '100%', padding: 8, marginBottom: 8 }} />
-        <label>Password</label>
-        <input value={password} onChange={e => setPassword(e.target.value)} type="password" required style={{ width: '100%', padding: 8, marginBottom: 8 }} />
+        <input
+          type="email"
+          placeholder="Email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          required
+        />
+        <input
+          type="password"
+          placeholder="Password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          required
+        />
         <button type="submit">Login</button>
       </form>
-      {error && <p style={{ color: 'crimson' }}>{error}</p>}
+      {error && <p className="error">{error}</p>}
     </div>
   )
 }

@@ -1,21 +1,24 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import './Navbar.css'
 
 export default function Navbar({ user, onLogout }) {
   return (
-    <nav style={{ display: 'flex', gap: 12, padding: 12, borderBottom: '1px solid #ddd' }}>
+    <nav className="navbar">
       <Link to="/">Home</Link>
       {user ? (
         <>
           <Link to="/dashboard">Dashboard</Link>
-          <span style={{ marginLeft: 'auto' }}>{user.email}</span>
-          <button onClick={onLogout}>Logout</button>
+          <div className="right">
+            <span>{user.email}</span>
+            <button onClick={onLogout}>Logout</button>
+          </div>
         </>
       ) : (
-        <span style={{ marginLeft: 'auto' }}>
-          <Link to="/login" style={{ marginRight: 8 }}>Login</Link>
+        <div className="right">
+          <Link to="/login">Login</Link>
           <Link to="/register">Register</Link>
-        </span>
+        </div>
       )}
     </nav>
   )
